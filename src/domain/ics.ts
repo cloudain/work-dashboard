@@ -48,7 +48,8 @@ export function generateIcsContent(slots: ShiftSlot[], branches: Branch[]): stri
   const dtStamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
 
   for (const slot of confirmedSlots) {
-    const branch = branchMap.get(slot.branchCode!);
+    if (!slot.branchCode) continue;
+    const branch = branchMap.get(slot.branchCode);
     if (!branch) continue;
     const range = getBranchShiftTime(branch, slot.shiftDate, slot.shiftNumber);
     if (!range) continue;

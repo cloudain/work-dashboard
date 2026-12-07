@@ -50,14 +50,22 @@ export function App() {
 
   useEffect(() => {
     if (!supabase) return;
-    supabase.auth.getSession().then(({ data: res }) => {
-      setSession(res.session);
-      setAuthReady(true);
-    });
+    supabase.auth
+      .getSession()
+      .then(({ data: res }) => {
+        setSession(res.session);
+        setAuthReady(true);
+      })
+      .catch(() => {
+        setAuthReady(true);
+      });
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, nextSession) => {
       setSession(nextSession);
+      if (!nextSession) {
+        setData(null);
+      }
       setAuthReady(true);
     });
     return () => subscription.unsubscribe();
@@ -84,12 +92,23 @@ export function App() {
   }, [repo]);
 
   useEffect(() => {
-    if (repo) {
-      void reload();
-    } else {
-      setData(null);
-    }
-  }, [repo, reload]);
+    if (!repo) return;
+    let cancelled = false;
+    repo
+      .loadAll()
+      .then((loaded) => {
+        if (cancelled) return;
+        setData(loaded);
+        setErrorBanner(null);
+      })
+      .catch((err: unknown) => {
+        if (cancelled) return;
+        setErrorBanner(err instanceof Error ? err.message : 'Không thể tải dữ liệu.');
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [repo]);
 
   if (!authReady) {
     return (

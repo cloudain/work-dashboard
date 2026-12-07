@@ -245,7 +245,7 @@ export function ScheduleView({
   const activeBrushRef = useRef(activeBrush);
   const recordUndoAndToastRef = useRef<(entry: UndoEntry | null, message: string) => void>(() => {});
 
-  const recordUndoAndToast = (entry: UndoEntry | null, message: string) => {
+  const recordUndoAndToast = useCallback((entry: UndoEntry | null, message: string) => {
     if (entry) {
       const next = pushUndoEntry(undoStackRef.current, entry);
       undoStackRef.current = next;
@@ -254,7 +254,7 @@ export function ScheduleView({
       return;
     }
     setToast({ message, canUndo: false });
-  };
+  }, []);
 
   useEffect(() => {
     weeksRef.current = weeks;
@@ -265,7 +265,16 @@ export function ScheduleView({
     activeBrushRef.current = activeBrush;
     undoStackRef.current = undoStack;
     recordUndoAndToastRef.current = recordUndoAndToast;
-  });
+  }, [
+    weeks,
+    branchMap,
+    slotsByKey,
+    onBulkUpsertSlots,
+    onBulkDeleteSlots,
+    activeBrush,
+    undoStack,
+    recordUndoAndToast,
+  ]);
 
   useEffect(() => {
     try {

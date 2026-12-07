@@ -16,6 +16,15 @@ import type {
 } from '../../domain/types';
 import type { DataRepository, WorkspaceData } from './types';
 
+interface AppSettingsRow {
+  default_shift_rate: number | string;
+  default_procedure_rate: number | string;
+  default_payout_ratio: number | string;
+  monthly_income_goal: number | string | null;
+  show_hospital_salary: boolean;
+  calendar_token: string;
+}
+
 function assertNoError(error: { message: string } | null): void {
   if (error) throw new Error(error.message);
 }
@@ -28,7 +37,11 @@ export class SupabaseRepository implements DataRepository {
 
   async loadAll(): Promise<WorkspaceData> {
     const [settingsRes, branchesRes, slotsRes, configsRes, tasksRes] = await Promise.all([
-      this.client.from('app_settings').select('*').eq('user_id', this.userId).maybeSingle(),
+      this.client
+        .from('app_settings')
+        .select('*')
+        .eq('user_id', this.userId)
+        .maybeSingle<AppSettingsRow>(),
       this.client
         .from('branches')
         .select('*')
