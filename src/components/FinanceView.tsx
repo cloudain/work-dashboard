@@ -183,7 +183,7 @@ export function FinanceView({
           <div className="mt-1 text-xl sm:text-2xl font-bold tabular-nums">{formatVND(activeSummary.sideTotal)}</div>
           {goalPct !== null && settings.monthlyIncomeGoal && (
             <div className="mt-2">
-              <div className="flex items-center justify-between text-[11px] text-teal-100 mb-1">
+              <div className="flex items-center justify-between text-xs text-teal-100 mb-1">
                 <span className="inline-flex items-center gap-1">
                   <Target className="h-3 w-3" /> Mục tiêu
                 </span>
@@ -206,7 +206,7 @@ export function FinanceView({
           <div className="mt-1 text-base sm:text-lg font-bold text-slate-900 tabular-nums">
             {formatVND(activeSummary.shiftIncome)}
           </div>
-          <div className="text-[11px] text-slate-500 mt-0.5">
+          <div className="text-xs text-slate-600 mt-0.5">
             {activeSummary.isHistorical
               ? 'Dữ liệu lịch sử'
               : `${activeSummary.kfcShiftsTotal} ca • ${Math.round(activeSummary.payoutRatio * 100)}%`}
@@ -218,7 +218,7 @@ export function FinanceView({
           <div className="mt-1 text-base sm:text-lg font-bold text-sky-700 tabular-nums">
             {formatVND(activeSummary.comIncome)}
           </div>
-          <div className="text-[11px] text-slate-500 mt-0.5">
+          <div className="text-xs text-slate-600 mt-0.5">
             {activeSummary.isHistorical
               ? 'Dữ liệu lịch sử'
               : `${activeSummary.totalProcedures} thủ thuật`}
@@ -230,16 +230,16 @@ export function FinanceView({
           <div className="mt-1 text-base sm:text-lg font-bold text-violet-700 tabular-nums">
             {formatVND(activeSummary.ahIncome)}
           </div>
-          <div className="text-[11px] text-slate-500 mt-0.5">Thực nhận trong tháng</div>
+          <div className="text-xs text-slate-600 mt-0.5">Thực nhận trong tháng</div>
         </div>
 
         <div className="rounded-2xl bg-white border border-slate-200 p-3.5 sm:p-4 shadow-sm">
           <div className="text-xs text-slate-500">Thưởng / Điều chỉnh</div>
-          <div className="mt-1 text-base sm:text-lg font-bold text-amber-600 tabular-nums">
+          <div className="mt-1 text-base sm:text-lg font-bold text-amber-700 tabular-nums">
             {formatVND(activeSummary.bonusIncome)}
           </div>
           {settings.showHospitalSalary && activeSummary.hospitalSalary !== null && (
-            <div className="text-[11px] text-slate-600 mt-0.5 font-medium">
+            <div className="text-xs text-slate-600 mt-0.5 font-medium">
               + BV: {formatVND(activeSummary.hospitalSalary)}
             </div>
           )}
@@ -444,7 +444,7 @@ export function FinanceView({
 
           <div className="h-48 w-full my-2">
             {pieData.length === 0 ? (
-              <div className="h-full flex items-center justify-center text-xs text-slate-400">
+              <div className="h-full flex items-center justify-center text-xs text-slate-600">
                 Chưa có dữ liệu năm {selectedYear}
               </div>
             ) : (
@@ -531,7 +531,7 @@ export function FinanceView({
                   >
                     {row.label}{' '}
                     {row.isHistorical && (
-                      <span className="ml-1 text-[10px] rounded bg-slate-100 px-1.5 py-0.5 text-slate-500">
+                      <span className="ml-1 text-xs rounded bg-slate-100 px-1.5 py-0.5 text-slate-600">
                         {row.clinicLabel}
                       </span>
                     )}

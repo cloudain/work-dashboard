@@ -1341,7 +1341,7 @@ export function ScheduleView({
               <div className="text-sm sm:text-base font-bold text-slate-900">
                 {formatMonthVN(activeMonth)}
               </div>
-              <div className="text-[11px] text-slate-500">Kỳ chốt theo ngày dương lịch</div>
+              <div className="text-xs text-slate-600">Kỳ chốt theo ngày dương lịch</div>
             </div>
             <button
               type="button"
@@ -1763,10 +1763,10 @@ export function ScheduleView({
           </button>
         </div>
 
-        <span className="hidden sm:inline text-[11px] text-slate-400">
+        <span className="hidden sm:inline text-xs text-slate-600">
           Mẹo: Chạm tiêu đề ngày để tô cả ngày · Kéo ngang/dọc từ ô đã chọn để sao chép nhanh
         </span>
-        <span className="sm:hidden w-full text-[11px] text-slate-400">
+        <span className="sm:hidden w-full text-xs text-slate-600">
           Mẹo: Kéo nút ⋮ trên ô (hoặc nhấn giữ) để kéo-tô nhanh · Dùng Tô nhanh để quét nhiều ô
         </span>
       </div>
@@ -2339,8 +2339,6 @@ export function ScheduleView({
                                 );
                               }}
                               className={`touch-pan-y w-full rounded-lg py-1 px-0.5 sm:px-1 transition cursor-pointer ${
-                                !day.inTargetMonth ? 'opacity-60' : ''
-                              } ${
                                 allDaySelected
                                   ? 'ring-2 ring-rose-500 bg-rose-100'
                                   : isToday
@@ -2348,10 +2346,18 @@ export function ScheduleView({
                                     : 'hover:bg-sky-100/80'
                               }`}
                             >
-                              <div className="text-[11px] sm:text-xs font-bold text-slate-800">
+                              <div
+                                className={`text-xs font-bold ${
+                                  day.inTargetMonth ? 'text-slate-800' : 'text-slate-600'
+                                }`}
+                              >
                                 {day.dayLabel}
                               </div>
-                              <div className="text-[10px] sm:text-[11px] font-medium text-slate-500">
+                              <div
+                                className={`text-xs font-medium ${
+                                  day.inTargetMonth ? 'text-slate-600' : 'text-slate-500'
+                                }`}
+                              >
                                 {formatShortDateVN(day.dateStr)}
                               </div>
                             </button>

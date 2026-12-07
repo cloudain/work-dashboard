@@ -388,11 +388,11 @@ export function SettingsView({
           </button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
           {branches.map((b) => (
             <div
               key={b.id}
-              className="rounded-xl border border-slate-200 p-3.5 flex flex-col justify-between gap-2"
+              className="border-t border-slate-200/80 pt-3 flex flex-col justify-between gap-2"
             >
               <div>
                 <div className="flex items-center justify-between">
@@ -413,9 +413,9 @@ export function SettingsView({
                     Chỉnh sửa
                   </button>
                 </div>
-                <p className="text-xs text-slate-500 mt-1">{b.address || 'Chưa có địa chỉ'}</p>
+                <p className="text-xs text-slate-600 mt-1">{b.address || 'Chưa có địa chỉ'}</p>
               </div>
-              <div className="text-[11px] text-slate-600 bg-slate-50 rounded-lg p-2 space-y-0.5">
+              <div className="text-xs text-slate-600 bg-slate-50 rounded-lg px-2.5 py-2 space-y-0.5">
                 <div>
                   <span className="font-semibold">T2–T6:</span> Ca1{' '}
                   {b.hours.weekday.ca1 ? `${b.hours.weekday.ca1.start}-${b.hours.weekday.ca1.end}` : 'Nghỉ'} • Ca2{' '}

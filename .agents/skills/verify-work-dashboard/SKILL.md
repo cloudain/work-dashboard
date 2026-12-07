@@ -64,6 +64,25 @@ Proof standards:
 - Capture both **action** and **resulting persisted state** after a full `page.reload()` (screenshot showing `Work Dashboard`, `💾 Local Preview Mode`, and the re-rendered record; when running via Playwright/CDP, optionally pair with a read-only check of `localStorage.getItem('work-dashboard-local-v1')`).
 - Record the feature ID, entry point used, mode (`Local Preview Mode`), and any unverified cloud paths in the verification report.
 
+## UI Quality Gate (Impeccable Detector)
+
+After UI changes, run the deterministic 62-rule Impeccable DOM detector against the live Local Preview Mode server (checks WCAG AA contrast, rendered font size, nested cards, heading hierarchy, etc., with zero LLM cost):
+
+- **macOS / Linux:**
+  ```sh
+  for tab in schedule finance settings; do
+    npx --yes impeccable detect --no-advisory "http://127.0.0.1:4173/#$tab"
+  done
+  ```
+- **Windows PowerShell:**
+  ```powershell
+  foreach ($tab in @('schedule', 'finance', 'settings')) {
+    npx.cmd --yes impeccable detect --no-advisory "http://127.0.0.1:4173/#$tab"
+  }
+  ```
+
+Target **0 anti-patterns** across `#schedule`, `#finance`, and `#settings`.
+
 ## Cleanup
 
 1. Terminate **only** the background Vite daemon task / PID started by this verification run (e.g., `manage_task(Action="kill", TaskId=...)`). Never kill processes globally by name (`pkill node` / `killall vite`).

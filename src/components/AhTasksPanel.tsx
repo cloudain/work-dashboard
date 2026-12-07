@@ -227,7 +227,7 @@ export function AhTasksPanel({
       </div>
 
       {filtered.length === 0 ? (
-        <div className="text-center py-6 text-xs text-slate-400">
+        <div className="text-center py-6 text-xs text-slate-600">
           Chưa có Task AH nào trong mục này.
         </div>
       ) : (
@@ -284,7 +284,7 @@ export function AhTasksPanel({
                     <button
                       type="button"
                       onClick={() => setConfirmDeleteId(task.id)}
-                      className="h-10 w-10 flex items-center justify-center rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer"
+                      className="h-10 w-10 flex items-center justify-center rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 cursor-pointer"
                       title="Xoá Task AH"
                       aria-label={`Xoá Task AH ${task.title}`}
                     >

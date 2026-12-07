@@ -244,7 +244,7 @@ export function App() {
           />
           <div>
             <div className="text-sm font-bold text-slate-900">Work Dashboard</div>
-            <div className="text-[11px] text-slate-500">KFC & AH Tracker</div>
+            <div className="text-xs text-slate-600">KFC & AH Tracker</div>
           </div>
         </div>
 
@@ -270,7 +270,7 @@ export function App() {
           })}
         </nav>
 
-        <div className="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200/70 text-[11px] text-slate-500">
+        <div className="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200/70 text-xs text-slate-600">
           {isSupabaseConfigured ? '☁️ Đồng bộ Supabase' : '💾 Local Preview Mode'}
         </div>
       </aside>
@@ -345,7 +345,7 @@ export function App() {
               key={item.id}
               type="button"
               onClick={() => switchTab(item.id)}
-              className={`flex flex-col items-center justify-center py-2.5 text-[11px] font-semibold cursor-pointer ${
+              className={`flex flex-col items-center justify-center py-2.5 text-xs font-semibold cursor-pointer ${
                 active ? 'text-teal-700' : 'text-slate-500'
               }`}
             >
