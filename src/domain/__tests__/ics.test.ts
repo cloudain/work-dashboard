@@ -40,6 +40,7 @@ describe('RFC 5545 ICS calendar generation', () => {
     expect(ics).toContain('SUMMARY:Khám KFC - CN4 (Ca 3)');
     expect(ics).toContain('DTSTART;TZID=Asia/Ho_Chi_Minh:20261206T163000');
     expect(ics).toContain('DTEND;TZID=Asia/Ho_Chi_Minh:20261206T203000');
-    expect(ics).not.toContain('20261207');
+    expect(ics).not.toContain('UID:kfc-20261207');
+    expect(ics).not.toContain('DTSTART;TZID=Asia/Ho_Chi_Minh:20261207');
   });
 });
