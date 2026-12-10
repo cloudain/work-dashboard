@@ -25,11 +25,13 @@ create table if not exists public.app_settings (
   updated_at timestamptz not null default now()
 );
 
+drop trigger if exists trg_app_settings_updated_at on public.app_settings;
 create trigger trg_app_settings_updated_at
 before update on public.app_settings
 for each row execute function public.set_updated_at();
 
 alter table public.app_settings enable row level security;
+drop policy if exists "app_settings_owner" on public.app_settings;
 create policy "app_settings_owner" on public.app_settings
   for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
 
@@ -49,11 +51,13 @@ create table if not exists public.branches (
   unique (user_id, code)
 );
 
+drop trigger if exists trg_branches_updated_at on public.branches;
 create trigger trg_branches_updated_at
 before update on public.branches
 for each row execute function public.set_updated_at();
 
 alter table public.branches enable row level security;
+drop policy if exists "branches_owner" on public.branches;
 create policy "branches_owner" on public.branches
   for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
 
@@ -75,11 +79,13 @@ create table if not exists public.shift_slots (
 
 create index if not exists idx_shift_slots_user_date on public.shift_slots (user_id, shift_date);
 
+drop trigger if exists trg_shift_slots_updated_at on public.shift_slots;
 create trigger trg_shift_slots_updated_at
 before update on public.shift_slots
 for each row execute function public.set_updated_at();
 
 alter table public.shift_slots enable row level security;
+drop policy if exists "shift_slots_owner" on public.shift_slots;
 create policy "shift_slots_owner" on public.shift_slots
   for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
 
@@ -104,11 +110,13 @@ create table if not exists public.month_configs (
   primary key (user_id, year_month)
 );
 
+drop trigger if exists trg_month_configs_updated_at on public.month_configs;
 create trigger trg_month_configs_updated_at
 before update on public.month_configs
 for each row execute function public.set_updated_at();
 
 alter table public.month_configs enable row level security;
+drop policy if exists "month_configs_owner" on public.month_configs;
 create policy "month_configs_owner" on public.month_configs
   for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
 
@@ -128,10 +136,12 @@ create table if not exists public.ah_tasks (
 
 create index if not exists idx_ah_tasks_user_status on public.ah_tasks (user_id, status);
 
+drop trigger if exists trg_ah_tasks_updated_at on public.ah_tasks;
 create trigger trg_ah_tasks_updated_at
 before update on public.ah_tasks
 for each row execute function public.set_updated_at();
 
 alter table public.ah_tasks enable row level security;
+drop policy if exists "ah_tasks_owner" on public.ah_tasks;
 create policy "ah_tasks_owner" on public.ah_tasks
   for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
