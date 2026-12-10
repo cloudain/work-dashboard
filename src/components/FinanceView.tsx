@@ -12,7 +12,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { ChevronLeft, ChevronRight, Save, Target, TrendingUp } from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight, Save, Target, TrendingUp } from 'lucide-react';
 import { currentYearMonth, formatMonthVN } from '../domain/calendar';
 import {
   computeAnnualStats,
@@ -66,12 +66,16 @@ export function FinanceView({
 
   const [draftConfig, setDraftConfig] = useState<MonthConfig>(activeConfig);
   const [draftYm, setDraftYm] = useState<string>(activeYm);
+  const [savingMonth, setSavingMonth] = useState(false);
+  const [savedMonthFeedback, setSavedMonthFeedback] = useState(false);
+  const [saveMonthError, setSaveMonthError] = useState<string | null>(null);
+
   if (draftYm !== activeYm) {
     setDraftYm(activeYm);
     setDraftConfig(activeConfig);
+    setSavedMonthFeedback(false);
+    setSaveMonthError(null);
   }
-
-  const [savingMonth, setSavingMonth] = useState(false);
 
   const yearSummaries = useMemo(
     () => computeYearSummaries(selectedYear, slots, configMap, ahTasks, settings),
@@ -114,8 +118,14 @@ export function FinanceView({
 
   const handleSaveMonthConfig = async () => {
     setSavingMonth(true);
+    setSaveMonthError(null);
+    setSavedMonthFeedback(false);
     try {
       await onUpsertMonthConfig(draftConfig);
+      setSavedMonthFeedback(true);
+      setTimeout(() => setSavedMonthFeedback(false), 2000);
+    } catch (err) {
+      setSaveMonthError(err instanceof Error ? err.message : 'Không thể lưu đối soát tháng.');
     } finally {
       setSavingMonth(false);
     }
@@ -208,7 +218,7 @@ export function FinanceView({
           </div>
           <div className="text-xs text-slate-600 mt-0.5">
             {activeSummary.isHistorical
-              ? 'Dữ liệu lịch sử'
+              ? `Dữ liệu lịch sử • ${Math.round(activeSummary.payoutRatio * 100)}%`
               : `${activeSummary.kfcShiftsTotal} ca • ${Math.round(activeSummary.payoutRatio * 100)}%`}
           </div>
         </div>
@@ -264,10 +274,20 @@ export function FinanceView({
             onClick={handleSaveMonthConfig}
             className="min-h-[40px] inline-flex items-center gap-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-50 px-4 py-2 text-xs font-semibold text-white cursor-pointer"
           >
-            <Save className="h-3.5 w-3.5" />
-            {savingMonth ? 'Đang lưu...' : 'Lưu đối soát tháng'}
+            {savedMonthFeedback ? (
+              <Check className="h-3.5 w-3.5 text-emerald-400" />
+            ) : (
+              <Save className="h-3.5 w-3.5" />
+            )}
+            {savingMonth ? 'Đang lưu...' : savedMonthFeedback ? 'Đã lưu' : 'Lưu đối soát tháng'}
           </button>
         </div>
+
+        {saveMonthError && (
+          <div className="rounded-xl bg-rose-50 border border-rose-200 px-3 py-2 text-xs text-rose-700">
+            {saveMonthError}
+          </div>
+        )}
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div>

@@ -86,11 +86,11 @@ export function computeMonthlySummary(
   }
 
   const shiftIncome = cfg.isHistorical
-    ? (cfg.historicalShiftIncome ?? 0)
+    ? Math.round((cfg.historicalShiftIncome ?? 0) * cfg.payoutRatio)
     : Math.round(kfcShiftsTotal * cfg.shiftRate * cfg.payoutRatio);
 
   const comIncome = cfg.isHistorical
-    ? (cfg.historicalComIncome ?? 0)
+    ? (cfg.historicalComIncome ?? 0) + cfg.procedureAdjustment
     : totalProcedures * cfg.procedureRate + cfg.procedureAdjustment;
 
   const ahIncome = cfg.isHistorical

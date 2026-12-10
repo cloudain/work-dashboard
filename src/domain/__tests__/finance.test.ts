@@ -127,4 +127,30 @@ describe('finance calculations', () => {
     expect(stats.totalSideIncome).toBe(9_660_000);
     expect(stats.avgComIncome).toBe(160_000); // divides only by months > 0
   });
+
+  it('applies payoutRatio and procedureAdjustment to historical months', () => {
+    const novCfg: MonthConfig = {
+      yearMonth: '2026-11',
+      shiftRate: 500_000,
+      procedureRate: 40_000,
+      payoutRatio: 0.9,
+      procedureAdjustment: 80_000,
+      procedureAdjustmentNote: 'Bổ sung 2 thủ thuật',
+      bonusAmount: 0,
+      bonusNote: '',
+      hospitalSalary: null,
+      isHistorical: true,
+      clinicLabel: 'KFC',
+      historicalShiftIncome: 13_000_000,
+      historicalComIncome: 0,
+      historicalAhIncome: 4_800_000,
+    };
+
+    const nov = computeMonthlySummary('2026-11', [], novCfg, [], DEFAULT_APP_SETTINGS);
+    expect(nov.payoutRatio).toBe(0.9);
+    expect(nov.shiftIncome).toBe(11_700_000);
+    expect(nov.comIncome).toBe(80_000);
+    expect(nov.ahIncome).toBe(4_800_000);
+    expect(nov.sideTotal).toBe(16_580_000);
+  });
 });

@@ -38,8 +38,28 @@ describe('historical Excel import & JSON backup', () => {
     expect(months[2]).toMatchObject({
       yearMonth: '2026-01',
       clinicLabel: 'KFC',
+      payoutRatio: 1,
       bonusAmount: 200_000,
     });
+  });
+
+  it('defaults imported historical months to 100% payoutRatio even when settings default is 90%', () => {
+    const wb = XLSX.utils.book_new();
+    const ws2026 = XLSX.utils.aoa_to_sheet([
+      [null, 'KFC', 'Com KFC', 'AH', 'Tổng'],
+      ['T11', 13_000_000, 0, 4_800_000, 17_800_000],
+    ]);
+    XLSX.utils.book_append_sheet(wb, ws2026, 'Thống kê thu nhập 2026');
+    const out = XLSX.write(wb, { type: 'array', bookType: 'xlsx' }) as ArrayBuffer;
+
+    const { months } = parseHistoricalExcelBuffer(out, {
+      ...DEFAULT_APP_SETTINGS,
+      defaultPayoutRatio: 0.9,
+    });
+
+    expect(months).toHaveLength(1);
+    expect(months[0].payoutRatio).toBe(1);
+    expect(months[0].historicalShiftIncome).toBe(13_000_000);
   });
 
   it('round-trips JSON backup payload', () => {

@@ -84,6 +84,7 @@ export function parseHistoricalExcelBuffer(
       const base = createDefaultMonthConfig(yearMonth, settings);
       months.push({
         ...base,
+        payoutRatio: 1,
         isHistorical: true,
         clinicLabel,
         historicalShiftIncome: shiftIncome,
