@@ -13,7 +13,7 @@ import {
   YAxis,
 } from 'recharts';
 import { Check, ChevronLeft, ChevronRight, Save, Target, TrendingUp } from 'lucide-react';
-import { currentYearMonth, formatMonthVN } from '../domain/calendar';
+import { currentYearMonth, formatMonthVN, shiftYearMonth } from '../domain/calendar';
 import {
   computeAnnualStats,
   computeMonthlySummary,
@@ -49,10 +49,36 @@ export function FinanceView({
   onDeleteAhTask,
 }: FinanceViewProps) {
   const initialYm = currentYearMonth();
-  const [selectedYear, setSelectedYear] = useState<number>(Number(initialYm.slice(0, 4)));
+  const currentYear = Number(initialYm.slice(0, 4));
+  const [selectedYear, setSelectedYear] = useState<number>(currentYear);
   const [selectedMonthIdx, setSelectedMonthIdx] = useState<number>(Number(initialYm.slice(5, 7)));
 
   const activeYm = `${selectedYear}-${String(selectedMonthIdx).padStart(2, '0')}`;
+
+  const shiftActiveMonth = (deltaMonths: number) => {
+    const nextYm = shiftYearMonth(activeYm, deltaMonths);
+    setSelectedYear(Number(nextYm.slice(0, 4)));
+    setSelectedMonthIdx(Number(nextYm.slice(5, 7)));
+  };
+
+  const yearOptions = useMemo(() => {
+    const years = new Set<number>([
+      currentYear - 1,
+      currentYear,
+      currentYear + 1,
+      selectedYear - 1,
+      selectedYear,
+      selectedYear + 1,
+    ]);
+    for (const c of monthConfigs) years.add(Number(c.yearMonth.slice(0, 4)));
+    for (const s of slots) years.add(Number(s.shiftDate.slice(0, 4)));
+    for (const t of ahTasks) {
+      if (t.receivedMonth) years.add(Number(t.receivedMonth.slice(0, 4)));
+    }
+    return Array.from(years)
+      .filter((y) => Number.isFinite(y) && y > 2000)
+      .sort((a, b) => a - b);
+  }, [currentYear, selectedYear, monthConfigs, slots, ahTasks]);
 
   const configMap = useMemo(
     () => new Map(monthConfigs.map((c) => [c.yearMonth, c])),
@@ -133,39 +159,49 @@ export function FinanceView({
 
   return (
     <div className="space-y-5">
-      {/* Top Bar: Year + Month Selector + BV Toggle */}
+      {/* Top Bar: Month + Year Selector + BV Toggle */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-1.5">
             <button
               type="button"
-              onClick={() => setSelectedYear((y) => y - 1)}
+              onClick={() => shiftActiveMonth(-1)}
               className="h-10 w-10 flex items-center justify-center rounded-xl border border-slate-200 hover:bg-slate-100 cursor-pointer"
-              aria-label="Năm trước"
+              aria-label="Tháng trước"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
-            <span className="min-w-[84px] text-center text-base font-bold text-slate-900">
-              Năm {selectedYear}
-            </span>
+            <select
+              aria-label="Chọn tháng"
+              value={selectedMonthIdx}
+              onChange={(e) => setSelectedMonthIdx(Number(e.target.value))}
+              className="min-h-[40px] rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-slate-900"
+            >
+              {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => (
+                <option key={m} value={m}>
+                  Tháng {m}
+                </option>
+              ))}
+            </select>
             <button
               type="button"
-              onClick={() => setSelectedYear((y) => y + 1)}
+              onClick={() => shiftActiveMonth(1)}
               className="h-10 w-10 flex items-center justify-center rounded-xl border border-slate-200 hover:bg-slate-100 cursor-pointer"
-              aria-label="Năm sau"
+              aria-label="Tháng sau"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
           </div>
 
           <select
-            value={selectedMonthIdx}
-            onChange={(e) => setSelectedMonthIdx(Number(e.target.value))}
+            aria-label="Chọn năm"
+            value={selectedYear}
+            onChange={(e) => setSelectedYear(Number(e.target.value))}
             className="min-h-[40px] rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800"
           >
-            {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => (
-              <option key={m} value={m}>
-                Tháng {m}/{selectedYear}
+            {yearOptions.map((y) => (
+              <option key={y} value={y}>
+                Năm {y}
               </option>
             ))}
           </select>

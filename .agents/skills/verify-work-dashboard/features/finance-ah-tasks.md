@@ -7,7 +7,7 @@ Finance (`#finance`) shows annual/monthly income summaries across KFC, hospital 
 - `finance-open` switches to `#finance` and renders the yearly overview (`Bảng tổng hợp thu nhập năm ...`) and monthly reconciliation section.
 - `ah-task-create` adds a new AH task via `Thêm Task AH` / `Lưu Task AH`.
 - `ah-task-persist` keeps the created AH task and updated total after reloading `#finance`.
-- `finance-year-nav` switches years via `aria-label="Năm trước"` and `aria-label="Năm sau"`.
+- `finance-month-nav` switches months via `aria-label="Tháng trước"` / `aria-label="Tháng sau"` (rolling over across years) or `aria-label="Chọn tháng"` / `aria-label="Chọn năm"`.
 
 ## How to get to it (user POV)
 

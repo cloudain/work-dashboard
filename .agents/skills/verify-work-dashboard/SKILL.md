@@ -52,7 +52,7 @@ Drive the live app through the **browser subagent** (or Playwright/CDP if availa
   - Navigation tabs: buttons `Lịch` (`#schedule`), `Tài chính` (`#finance`), `Cài đặt` (`#settings`).
   - Schedule grid cells: `[data-grid-date="YYYY-MM-DD"][data-grid-shift="1|2|3"]`, week cards `[data-grid-week]`.
   - Modals close button: `aria-label="Đóng"`.
-  - Month/year navigation: `aria-label="Tháng trước"`, `aria-label="Tháng sau"`, `aria-label="Năm trước"`, `aria-label="Năm sau"`.
+  - Month/year navigation: `aria-label="Tháng trước"`, `aria-label="Tháng sau"`, `aria-label="Chọn tháng"`, `aria-label="Chọn năm"`.
 - Read [`features/README.md`](./features/README.md) first, then follow the matching feature file in `features/` step by step.
 
 ## Evidence
